@@ -1,5 +1,6 @@
 package com.hoonapps.boardserver.controller;
 
+import com.hoonapps.boardserver.aop.LoginCheck;
 import com.hoonapps.boardserver.dto.UserDTO;
 import com.hoonapps.boardserver.dto.request.UserDeleteId;
 import com.hoonapps.boardserver.dto.request.UserLoginRequest;
@@ -78,10 +79,11 @@ public class UserController {
     }
 
     @PatchMapping("password")
-    public ResponseEntity<LoginResponse> updateUserPassword(@RequestBody UserUpdatePasswordRequest userUpdatePasswordRequest,
+    @LoginCheck(type = LoginCheck.UserType.USER)
+    public ResponseEntity<LoginResponse> updateUserPassword(String accountId, @RequestBody UserUpdatePasswordRequest userUpdatePasswordRequest,
                                                             HttpSession session) {
         ResponseEntity<LoginResponse> responseEntity = null;
-        String Id = SessionUtil.getLoginMemberId(session);
+        String Id = accountId;
         String beforePassword = userUpdatePasswordRequest.getBeforePassword();
         String afterPassword = userUpdatePasswordRequest.getAfterPassword();
 

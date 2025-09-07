@@ -48,7 +48,7 @@ public class UserServiceImpl implements UserService {
     @Override
     public UserDTO login(String id, String password) {
         String cryptoPassword = SHA256Util.encryptSHA256(password);
-        UserDTO memberInfo = userProfileMapper.findByUserIdAndPassword(id, cryptoPassword);
+        UserDTO memberInfo = userProfileMapper.findByIdAndPassword(id, cryptoPassword);
         return memberInfo;
     }
 
@@ -66,8 +66,8 @@ public class UserServiceImpl implements UserService {
             memberInfo.setPassword(SHA256Util.encryptSHA256(afterPassword));
             int insertCount = userProfileMapper.updatePassword(memberInfo);
         } else {
-            log.error("updatePassword ERROR! {}", memberInfo);
-            throw new IllegalArgumentException("updatePassword ERROR! 비밀번호 변경 메서드를 확인해주세요\n" + "Params : " + memberInfo);
+            log.error("updatePasswrod ERROR! {}", memberInfo);
+            throw new IllegalArgumentException("updatePasswrod ERROR! 비밀번호 변경 메서드를 확인해주세요\n" + "Params : " + memberInfo);
         }
     }
 
